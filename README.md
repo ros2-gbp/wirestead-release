@@ -1,3 +1,26 @@
+## wirestead (jazzy) - 0.10.3-1
+
+The packages in the `wirestead` repository were released into the `jazzy` distro by running `/home/rain/.venvs/bloom/bin/bloom-release --rosdistro jazzy --no-web wirestead` on `Sun, 20 Dec 2026 09:08:06 -0000`
+
+The `wirestead` package was released.
+
+Version of package(s) in repository `wirestead`:
+
+- upstream repository: https://github.com/wirestead/wirestead.git
+- release repository: https://github.com/ros2-gbp/wirestead-release.git
+- rosdistro version: `0.10.2-1`
+- old version: `0.10.2-1`
+- new version: `0.10.3-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## wirestead (humble) - 0.10.2-1
 
 The packages in the `wirestead` repository were released into the `humble` distro by running `/usr/bin/bloom-release --rosdistro humble --track humble --non-interactive --no-pull-request wirestead` on `Sun, 22 Nov 2026 02:00:19 -0000`
