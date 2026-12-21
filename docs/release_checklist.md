@@ -4,8 +4,9 @@ This checklist is maintained in the core repository because release packaging,
 CI, CPack, and consumer smoke workflows live here.
 
 This is a reusable procedure, not the completion record for a particular tag.
-For v0.10.0 and v0.10.1, see the dated release status and evidence:
-[v0.10.0](release_status_v0.10.0.md), [v0.10.1](release_status_v0.10.1.md).
+For v0.10.0 through v0.10.2, see the dated release status and evidence:
+[v0.10.0](release_status_v0.10.0.md), [v0.10.1](release_status_v0.10.1.md),
+[v0.10.2](release_status_v0.10.2.md).
 
 ## Order
 
@@ -119,9 +120,19 @@ release and its one-time setup are described in `wirestead-ros`'s
 - [ ] Bloomed for every distribution:
 
       ```bash
-      bloom-release --rosdistro jazzy  wirestead
-      bloom-release --rosdistro humble wirestead
+      bloom-release --rosdistro rolling wirestead
+      bloom-release --rosdistro lyrical wirestead
+      bloom-release --rosdistro jazzy   wirestead
+      bloom-release --rosdistro humble  wirestead
       ```
+
+      Rolling and Lyrical both build on Ubuntu 26.04; the `Ubuntu 26.04` rows
+      of `boost-floor.yml` must be green before either is bloomed. The first
+      release into a distribution has no track yet: run it once with
+      `--new-track`, and answer the prompts as the existing `jazzy` track does
+      (`bloom-release --edit-track` shows them). Packages released into Rolling
+      are carried into future distributions automatically, so after Lyrical
+      the next new distribution needs no first release of its own.
 
       The track's version is `:{auto}`, which bloom reads from `package.xml` on
       `main` **at the time it runs**. If `main` has already moved to the next
@@ -176,19 +187,25 @@ GitHub archive (`/archive/refs/tags/vX.Y.Z.tar.gz`), not a release asset.
       `portfile.cmake` `SHA512`. `REF` is `v${VERSION}`, so nothing else moves.
       Regenerate the version database with `./vcpkg x-add-version wirestead` —
       never edit `versions/` by hand.
-- [ ] `conan-center-index` recipe updated: `recipes/wirestead/config.yml` and
-      `recipes/wirestead/all/conandata.yml`. Conan Center wants a new recipe to
-      carry **only** the latest version, so replace the version rather than
-      appending to it.
-- [ ] Conan recipe still matches the build system: every `WIRESTEAD_*` cache
+- [ ] `conan-center-index` recipe: while conan-io/conan-center-index#30653 is
+      open, do **not** push a routine version bump to the `wirestead-recipe`
+      fork branch. Approvals there count only on the latest commit, and every
+      push needs a maintainer to approve its CI run again, so each bump sends
+      the review back to the start. Push only when a maintainer asks for a
+      change, or as a deliberate, planned update (such as 1.0.0). When you do,
+      replace the version in `recipes/wirestead/config.yml` and
+      `recipes/wirestead/all/conandata.yml` rather than appending to it:
+      Conan Center wants a new recipe to carry **only** the latest version.
+- [ ] Conan recipe still matches the build system, checked locally with
+      `conan create` whether or not it is pushed: every `WIRESTEAD_*` cache
       variable `conanfile.py` sets still exists, new options default to values
       the recipe can live with, and `test_package` compiles against the release
       API. The test package links the shared library, so a change to
       `cmake/wirestead.map` that narrows exports would break it.
-- [ ] Conan recipe is not published yet — until conan-io/conan-center-index#30653
-      is merged, updating it is a push to the `wirestead-recipe` fork branch and
-      does not ship anything. CI there needs a maintainer to approve each run, so
-      `Job scheduler: action_required` is the expected state, not a failure.
+- [ ] Nothing is published to Conan Center until #30653 merges.
+      `Job scheduler: action_required` on the PR means no maintainer has
+      approved the CI run yet. It is not a build failure, but nothing moves
+      until someone acts on it: to ask, comment on the PR instead of pushing.
       Leave `docs/installation.md` free of Conan instructions until it merges.
 
 ## Release notes
