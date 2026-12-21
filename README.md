@@ -42,7 +42,7 @@ Wirestead is a **multi-transport async library**. Most alternatives are either a
 
 | | Transports | Async | Platforms | Install |
 | --- | --- | --- | --- | --- |
-| **Wirestead** | Serial, TCP, UDP, UDS | yes, one `io_context` model across all four | Linux, macOS, Windows — x64 and arm64 | vcpkg, FetchContent, PyPI |
+| **Wirestead** | Serial, TCP, UDP, UDS | yes, one `io_context` model across all four | Linux, macOS, Windows — x64 and arm64 | vcpkg, ROS 2 apt, FetchContent, PyPI |
 | [transport_drivers](https://github.com/ros-drivers/transport_drivers) | Serial, UDP | yes (standalone Asio) | Linux (ROS 2) | rosdep / apt |
 | [libserial](https://github.com/crayzeewulf/libserial) | Serial | no | Linux only | `apt install libserial-dev` |
 | [serialib](https://github.com/imabot2/serialib) | Serial | no | Linux, Windows | copy two files |
@@ -69,7 +69,7 @@ Wirestead fits best when one application speaks over more than one transport —
 
 ## Requirements
 
-* **C++20 compiler**: GCC 10+, Clang 14+, or MSVC 2022. CMake enforces these and fails the configure step below them. CI builds GCC on Ubuntu 22.04 and 24.04, Clang on Ubuntu 24.04 and macOS, and MSVC on Windows, each on x64 and arm64.
+* **C++20 compiler**: GCC 11+, Clang 15+, or MSVC 2022. CMake enforces these and fails the configure step below them. CI builds GCC on Ubuntu 22.04 and 24.04, Clang on Ubuntu 24.04 and macOS, and MSVC on Windows, each on x64 and arm64.
 * CMake 3.12 or later for plain builds; CMake 3.21 or later for the repository presets
 * Boost 1.74.0 or later, which covers the system packages on Ubuntu 22.04 (1.74), RHEL 9 (1.75) and Ubuntu 24.04 (1.83). vcpkg remains the recommended dependency supplier; CI builds against the 1.74 floor as well as current Boost.
 
@@ -81,13 +81,19 @@ Wirestead fits best when one application speaks over more than one transport —
 vcpkg install wirestead
 ```
 
+### ROS 2 (Humble, Jazzy)
+
+```bash
+sudo apt install ros-jazzy-wirestead   # or ros-humble-wirestead
+```
+
 ### CMake FetchContent
 
 ```cmake
 include(FetchContent)
 FetchContent_Declare(wirestead
     GIT_REPOSITORY https://github.com/wirestead/wirestead.git
-    GIT_TAG v0.10.2)
+    GIT_TAG v0.10.3)
 FetchContent_MakeAvailable(wirestead)
 target_link_libraries(your_target PRIVATE wirestead::wirestead)
 ```
