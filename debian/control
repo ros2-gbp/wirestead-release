@@ -1,0 +1,12 @@
+Source: ros-lyrical-wirestead
+Section: misc
+Priority: optional
+Maintainer: "Jinwoo Sung" <jwsung91@gmail.com>
+Build-Depends: debhelper (>= 9.0.0), cmake, libboost-dev, libspdlog-dev, ros-lyrical-ros-workspace
+Homepage: https://wirestead.github.io/
+Standards-Version: 3.9.2
+
+Package: ros-lyrical-wirestead
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libboost-dev, libspdlog-dev, ros-lyrical-ros-workspace
+Description: Cross-platform asynchronous C++ communication library for serial, TCP, UDP, and UDS transports.
