@@ -1,3 +1,26 @@
+## wirestead (rolling) - 0.10.3-1
+
+The packages in the `wirestead` repository were released into the `rolling` distro by running `/usr/bin/bloom-release --rosdistro rolling --track rolling --new-track wirestead` on `Thu, 24 Dec 2026 12:58:22 -0000`
+
+The `wirestead` package was released.
+
+Version of package(s) in repository `wirestead`:
+
+- upstream repository: https://github.com/wirestead/wirestead.git
+- release repository: unknown
+- rosdistro version: `null`
+- old version: `null`
+- new version: `0.10.3-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.3`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## wirestead (humble) - 0.10.3-1
 
 The packages in the `wirestead` repository were released into the `humble` distro by running `/home/rain/.venvs/bloom/bin/bloom-release --rosdistro humble --no-web wirestead` on `Mon, 21 Dec 2026 22:04:44 -0000`
